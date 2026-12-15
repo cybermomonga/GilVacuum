@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Author>cybermomonga</Author>
+    <Name>SalvageCourier</Name>
+    <Punchline>潜水艦の沈没船アイテムを別アカウントのキャラへトレードで集約</Punchline>
+    <Description>送り手(複数キャラを順に巡回)と受け手(ワールド移動して受け取り)の2クライアントで協調し、沈没船の指輪/腕輪/耳飾り/首飾り(高級含む)をトレードで集約します。</Description>
+    <PackageProjectUrl>https://github.com/cybermomonga/SalvageCourier</PackageProjectUrl>
+    <Tags>trade;submarine</Tags>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ECommons\ECommons\ECommons.csproj" />
+  </ItemGroup>
+</Project>
