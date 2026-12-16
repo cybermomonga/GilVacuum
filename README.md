@@ -1,31 +1,64 @@
+<img src="https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/images/SalvageCourier.png" width="96" align="right" alt="SalvageCourier icon">
+
 # SalvageCourier
 
-潜水艦で手に入る沈没船アイテム (指輪 / 腕輪 / 耳飾り / 首飾り、高級含む) を、複数キャラから1キャラへトレードで集める Dalamud プラグイン。
+潜水艦で手に入る沈没船アイテム（指輪・腕輪・耳飾り・首飾り、高級を含む）を、複数のキャラから1人のキャラにトレードで集める Dalamud プラグインです。
 
-送り手と受け手の2つのクライアントを同じ PC で起動して使います。
+送り手と受け手の2つのクライアントを同じ PC で起動して使います。送り手はキャラを切り替えながら順に巡回し、受け手は集合地点で待ってトレードを受け取ります。
 
-## 必要なもの
-- [AutoRetainer](https://github.com/PunishXIV/AutoRetainer) (送り手側のキャラ切り替え)
-- [Lifestream](https://github.com/NightmareXIV/Lifestream) (受け手側のワールド移動)
-- [vnavmesh](https://github.com/awgil/ffxiv_navmesh) (任意: 集合地点まで歩く場合)
+## 主な機能
+
+- 送り手: 登録したキャラを順に巡回し、集合地点まで移動してトレード
+- 受け手: 送り手のワールドへ移動し、集合地点で待ってトレードを受け取る
+- 全部終わったら、受け手はホームワールドに戻る（設定で変更可）
+- キャラごとの所持数とトレードした数の表示
+
+## 必要なプラグイン
+
+| プラグイン | 用途 | |
+|---|---|---|
+| [AutoRetainer](https://github.com/PunishXIV/AutoRetainer) | 送り手のキャラ切り替え | 必須 |
+| [Lifestream](https://github.com/NightmareXIV/Lifestream) | 受け手のワールド移動 | 必須 |
+| [vnavmesh](https://github.com/awgil/ffxiv_navmesh) | 集合地点まで歩く | 任意 |
+
+## 使い方
+
+| コマンド | 内容 |
+|---|---|
+| `/salvage` | ウィンドウを開く |
+| `/salvage start sender` | 送り手として開始 |
+| `/salvage start receiver` | 受け手として開始 |
+| `/salvage stop` | 停止 |
+
+1. 送り手のクライアントで、巡回するキャラを登録します。
+2. リムサ・ロミンサ：下甲板層で集合地点を設定します。
+3. 受け手のクライアントで「受け手として開始」を押します。
+4. 送り手のクライアントで「送り手として開始」を押します。
 
 ## インストール
 
-`/xlsettings` → 試験的機能 (Experimental) → カスタムプラグインリポジトリ に以下を追加し、`/xlplugins` からインストールしてください。
+1. [XIVLauncher](https://github.com/goatcorp/FFXIVQuickLauncher) でゲームを起動し、Dalamud を有効にしておきます。
+2. チャットで `/xlsettings` と入力して Dalamud の設定を開きます。
+3. 「試験的機能 (Experimental)」タブを開きます。
+4. 「カスタムプラグインリポジトリ (Custom Plugin Repositories)」に以下の URL を貼り付け、＋ボタンで追加します。
+   ```
+   https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/repo.json
+   ```
+5. 「保存して閉じる」を押します。
+6. `/xlplugins` でプラグインインストーラーを開き、「すべてのプラグイン」から検索してインストールします。
 
-```
-https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/repo.json
-```
+## 注意事項
 
-## 使い方
-1. `/salvage` でウィンドウを開く
-2. 送り手側で巡回するキャラを登録し、リムサ・ロミンサ：下甲板層で集合地点を設定
-3. 受け手側で「受け手として開始」、送り手側で「送り手として開始」
+> [!WARNING]
+> Dalamud を含むサードパーティツールの使用は、FINAL FANTASY XIV の利用規約に違反します。
+> このプラグインの使用は自己責任でお願いします。
+> AutoRetainer のマルチモードはオフにしてください。
 
-コマンド: `/salvage start sender` / `/salvage start receiver` / `/salvage stop`
+## サポート
 
-## 注意
-- AutoRetainer のマルチモードはオフにしてください
+不具合の報告や要望は [Issues](https://github.com/cybermomonga/SalvageCourier/issues) へどうぞ。
 
 ## クレジット
-[ECommons](https://github.com/NightmareXIV/ECommons) (MIT License) を使用しています。
+
+- [ECommons](https://github.com/NightmareXIV/ECommons) (MIT License)
+- アイコン: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0)
