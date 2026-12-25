@@ -27,11 +27,11 @@ jobs:
           Expand-Archive -Force dalamud.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
 
       - name: Build
-        run: dotnet build SalvageCourier/SalvageCourier.csproj -c Release
+        run: dotnet build GilVacuum/GilVacuum.csproj -c Release
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            SalvageCourier/bin/Release/SalvageCourier/latest.zip
-            SalvageCourier/bin/Release/SalvageCourier/SalvageCourier.json
+            GilVacuum/bin/Release/GilVacuum/latest.zip
+            GilVacuum/bin/Release/GilVacuum/GilVacuum.json

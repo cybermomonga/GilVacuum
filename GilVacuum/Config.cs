@@ -1,7 +1,7 @@
 using ECommons.Configuration;
 using System.Collections.Generic;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public class Config : IEzConfig
 {

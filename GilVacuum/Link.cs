@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.IO;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public enum SenderPhase { Idle, Waiting, Done, Finished, Aborted }
 public enum ReceiverPhase { Idle, Traveling, Arrived, Error }

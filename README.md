@@ -1,6 +1,6 @@
-<img src="https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/images/SalvageCourier.png" width="96" align="right" alt="SalvageCourier icon">
+<img src="https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/images/GilVacuum.png" width="96" align="right" alt="GilVacuum icon">
 
-# SalvageCourier
+# GilVacuum
 
 潜水艦で手に入る沈没船アイテム（指輪・腕輪・耳飾り・首飾り、高級を含む）とギルを、複数のキャラから1人のキャラにトレードで集める Dalamud プラグインです。
 
@@ -28,10 +28,10 @@
 
 | コマンド | 内容 |
 |---|---|
-| `/salvage` | ウィンドウを開く |
-| `/salvage start sender` | 送り手として開始 |
-| `/salvage start receiver` | 受け手として開始 |
-| `/salvage stop` | 停止 |
+| `/gilvac` | ウィンドウを開く |
+| `/gilvac start sender` | 送り手として開始 |
+| `/gilvac start receiver` | 受け手として開始 |
+| `/gilvac stop` | 停止 |
 
 1. 送り手のクライアントで、巡回するキャラを登録します。
 2. リムサ・ロミンサ：下甲板層で集合地点を設定します。
@@ -59,7 +59,7 @@
 
 ## サポート
 
-不具合の報告や要望は [Issues](https://github.com/cybermomonga/SalvageCourier/issues) へどうぞ。
+不具合の報告や要望は [Issues](https://github.com/cybermomonga/GilVacuum/issues) へどうぞ。
 
 ## クレジット
 

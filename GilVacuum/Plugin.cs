@@ -8,7 +8,7 @@ using ECommons.SimpleGui;
 using System;
 using System.Linq;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public sealed class Plugin : IDalamudPlugin
 {
@@ -25,14 +25,33 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin(IDalamudPluginInterface pi)
     {
         P = this;
+        var migrated = MigrateFromOldName(pi); // ECommons の初期化前 (設定読み込み前) に行う
         ECommonsMain.Init(pi, this);
+        if (migrated != null) ECommons.Logging.PluginLog.Information($"[GilVacuum] config migration: {migrated}");
         C = EzConfig.Init<Config>();
         Lifestream = new();
         AutoRetainer = new();
         Vnav = new();
         Window = EzConfigGui.Init(new MainWindow());
-        EzCmd.Add("/salvage", OnCommand, "ウィンドウを開く / start sender | start receiver | stop");
+        EzCmd.Add("/gilvac", OnCommand, "ウィンドウを開く / start sender | start receiver | stop");
         Svc.Framework.Update += OnUpdate;
+    }
+
+    /// 旧名 SalvageCourier の設定があれば引き継ぐ (連絡用ファイルは引き継がない)
+    static string MigrateFromOldName(IDalamudPluginInterface pi)
+    {
+        try
+        {
+            var dir = pi.ConfigDirectory;
+            var oldDir = new System.IO.DirectoryInfo(System.IO.Path.Combine(dir.Parent!.FullName, "SalvageCourier"));
+            var oldCfg = System.IO.Path.Combine(oldDir.FullName, "DefaultConfig.json");
+            var newCfg = System.IO.Path.Combine(dir.FullName, "DefaultConfig.json");
+            if (!System.IO.File.Exists(oldCfg) || System.IO.File.Exists(newCfg)) return null;
+            dir.Create();
+            System.IO.File.Copy(oldCfg, newCfg);
+            return "copied from SalvageCourier";
+        }
+        catch (Exception e) { return $"failed: {e.Message}"; }
     }
 
     public void Dispose()

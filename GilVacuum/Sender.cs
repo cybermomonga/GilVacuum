@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 /// アカウントA側：登録キャラを順番に回ってトレードで送り出す
 public unsafe class Sender

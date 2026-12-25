@@ -3,7 +3,7 @@ using Dalamud.Interface;
 using System;
 using System.Numerics;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 /// 見た目のための小さな部品集 (ダーク + シーグリーンのアクセント)
 public static class Ui

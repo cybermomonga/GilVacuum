@@ -1,7 +1,7 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using System.Collections.Generic;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public static unsafe class Items
 {

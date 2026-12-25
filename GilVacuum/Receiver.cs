@@ -2,7 +2,7 @@ using ECommons.GameHelpers;
 using ECommons.Logging;
 using System;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 /// アカウントB側：送り手のいるワールドのリムサへ移動し、送り手からのトレードだけを自動で受ける
 public class Receiver

@@ -2,7 +2,7 @@ using ECommons.EzIpcManager;
 using System;
 using System.Numerics;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public class LifestreamIpc
 {

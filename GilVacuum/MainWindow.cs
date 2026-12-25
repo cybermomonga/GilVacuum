@@ -6,7 +6,7 @@ using ECommons.GameHelpers;
 using System.Linq;
 using System.Numerics;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public class MainWindow : Window
 {
@@ -14,7 +14,7 @@ public class MainWindow : Window
     string addCharBuf = "";
     bool themePushed;
 
-    public MainWindow() : base("SalvageCourier###SalvageCourierMain", ImGuiWindowFlags.NoScrollbar)
+    public MainWindow() : base("GilVacuum###GilVacuumMain", ImGuiWindowFlags.NoScrollbar)
     {
         SizeConstraints = new() { MinimumSize = new(440, 520), MaximumSize = new(900, 1400) };
         Size = new(480, 640);
@@ -60,7 +60,7 @@ public class MainWindow : Window
         Ui.Icon(FontAwesomeIcon.Water, Ui.Accent);
         ImGui.SameLine();
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 3);
-        Ui.Title("Salvage Courier");
+        Ui.Title("Gil Vacuum");
 
         var (text, color) = GlobalStatus();
         Ui.PillRight(text, color);

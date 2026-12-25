@@ -13,7 +13,7 @@ using Lumina.Excel.Sheets;
 using System.Linq;
 using static ECommons.GenericHelpers;
 
-namespace SalvageCourier;
+namespace GilVacuum;
 
 public static unsafe class Game
 {
