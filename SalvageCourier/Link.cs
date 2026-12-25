@@ -29,6 +29,8 @@ public class ReceiverState
     public string Name = "";
     public string HomeWorld = "";
     public string Message = "";
+    /// 受け手の所持ギル (上限超え防止用)
+    public long Gil;
     public DateTime Updated;
 }
 

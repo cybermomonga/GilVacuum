@@ -133,6 +133,31 @@ public static unsafe class Game
         return false;
     }
 
+    // ---------------- Gil ----------------
+
+    public const int MaxGilPerTrade = 1_000_000;
+    public const long MaxGil = 999_999_999;
+
+    public static long Gil => InventoryManager.Instance()->GetGil();
+
+    /// トレード画面のギル入力欄を開く
+    public static bool OpenGilInput()
+    {
+        if (!TryGetTradeAddon(out var addon)) return false;
+        PluginLog.Information("[Game] Open gil input");
+        Callback.Fire(addon, true, 2, Callback.ZeroAtkValue);
+        return true;
+    }
+
+    /// 個数入力に指定値を入れて確定
+    public static bool InputNumericValue(int value)
+    {
+        if (!TryGetInputNumeric(out var addon)) return false;
+        PluginLog.Information($"[Game] InputNumeric {value}");
+        Callback.Fire(addon, true, value);
+        return true;
+    }
+
     // ---------------- Offering items ----------------
 
     static uint OpenInventoryAddonId()

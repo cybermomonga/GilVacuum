@@ -99,6 +99,14 @@ public class MainWindow : Window
                 ("現在のキャラ", s.Running ? Short(s.CurrentChar) : "—", null),
                 ("トレードに出した数", s.TotalSent.ToString(), Ui.Accent),
                 ("このキャラの所持", here.ToString(), here > 0 ? Ui.Text : Ui.Muted));
+            if (C.SendGil)
+            {
+                var gilHere = Player.Available ? Game.Gil : 0;
+                Ui.Stats(
+                    ("送ったギル", Gil(s.TotalGilSent), Ui.Accent),
+                    ("このキャラのギル", Gil(gilHere), null),
+                    ("送る予定", Gil(Sender.GilToSend()), null));
+            }
         }, edge);
 
         if (!s.Running)
@@ -161,10 +169,13 @@ public class MainWindow : Window
                 var right = ImGui.GetContentRegionMax().X;
                 var hasCount = C.LastCounts.TryGetValue(ch, out var cnt);
                 var badge = hasCount ? $"{cnt} 個" : "未確認";
+                if (C.SendGil && C.LastGil.TryGetValue(ch, out var lg)) badge += $" · {Gil(lg)}";
+                var empty = C.SkipEmptyChars && Sender.KnownEmpty(ch);
+                if (empty) badge = "済";
                 var badgeW = ImGui.CalcTextSize(badge).X + 20;
                 ImGui.SameLine(right - badgeW - 96);
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 3);
-                Ui.Pill(badge, hasCount && cnt > 0 ? Ui.Accent : Ui.Muted, false);
+                Ui.Pill(badge, empty ? Ui.Ok : hasCount && cnt > 0 ? Ui.Accent : Ui.Muted, false);
 
                 ImGui.SameLine(right - 90);
                 if (Ui.IconButton("up", FontAwesomeIcon.ChevronUp, "上へ") && i > 0)
@@ -177,6 +188,7 @@ public class MainWindow : Window
                 {
                     C.DisabledChars.Remove(ch);
                     C.LastCounts.Remove(ch);
+                    C.LastGil.Remove(ch);
                     C.SenderChars.RemoveAt(i);
                     EzConfig.Save();
                     ImGui.PopID();
@@ -235,6 +247,7 @@ public class MainWindow : Window
             Bullet(FontAwesomeIcon.Globe, "送り手のワールドへ Lifestream で移動 (DC移動は Lifestream 側で許可が必要)");
             Bullet(FontAwesomeIcon.MapMarkerAlt, C.UseMeetPoint ? "リムサの集合地点まで歩いて待機" : "リムサのエーテライト前で待機");
             Bullet(FontAwesomeIcon.ShieldAlt, "送り手キャラからのトレードだけ自動で確定");
+            if (C.SendGil) Bullet(FontAwesomeIcon.Coins, $"ギルも受け取る (各キャラ {C.GilKeep:N0} ギルを残す)");
             Bullet(FontAwesomeIcon.Home, C.ReturnHomeWhenFinished ? "全完了後にホームワールドへ帰還" : "全完了後はその場で待機");
         });
     }
@@ -277,6 +290,24 @@ public class MainWindow : Window
             else Ui.TextMuted("リムサ・ロミンサ：下甲板層にいる時に設定できます");
         });
 
+        Ui.Card("gil", () =>
+        {
+            Ui.SectionLabel("ギル");
+            changed |= Ui.Toggle("sendgil", ref C.SendGil);
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted("ギルも受け手に送る");
+            if (!C.SendGil) ImGui.BeginDisabled();
+            changed |= Field("各キャラに残す額", "ギル", () =>
+            {
+                var r = ImGui.InputInt("##keep", ref C.GilKeep, 100_000, 1_000_000);
+                if (C.GilKeep < 0) C.GilKeep = 0;
+                return r;
+            });
+            Ui.TextMuted("残す額を超えた分を、1回のトレードにつき最大 100万ギルずつ送ります");
+            if (!C.SendGil) ImGui.EndDisabled();
+        });
+
         Ui.Card("behav", () =>
         {
             Ui.SectionLabel("動作");
@@ -284,6 +315,14 @@ public class MainWindow : Window
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted("受け手: 全完了後にホームワールドへ戻る");
+            changed |= Ui.Toggle("skipempty", ref C.SkipEmptyChars);
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted("送り手: 前回確認で送るものがなかったキャラは飛ばす");
+            changed |= Ui.Toggle("retfc", ref C.SenderReturnToFc);
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted("送り手: トレード後に FC ハウスへ戻ってから次のキャラへ (Lifestream)");
             ImGui.Dummy(new Vector2(0, 2));
             changed |= Field("受け手待ちタイムアウト", "秒", () => ImGui.InputInt("##to", ref C.PartnerWaitTimeoutSec, 60));
             changed |= Field("トレード距離", "m", () => ImGui.SliderFloat("##dist", ref C.TradeDistance, 1.5f, 5f, "%.1f"));
@@ -351,6 +390,9 @@ public class MainWindow : Window
         var i = nameWithWorld.IndexOf('@');
         return i < 0 ? (nameWithWorld, "") : (nameWithWorld[..i], "@" + nameWithWorld[(i + 1)..]);
     }
+
+    /// 1,234,567 → 1.23M
+    static string Gil(long g) => g >= 1_000_000 ? $"{g / 1_000_000.0:0.##}M" : g >= 1000 ? $"{g / 1000.0:0.#}K" : g.ToString();
 
     static string Short(string nameWithWorld) => Split(nameWithWorld).name;
 }

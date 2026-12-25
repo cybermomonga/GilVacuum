@@ -14,6 +14,8 @@ public class LifestreamIpc
     [EzIPC] public Func<string, bool> CanVisitCrossDC;
     /// (world, isDcTransfer, secondaryTeleport, noSecondaryTeleport, gateway, doNotify, returnToGateway)
     [EzIPC] public Action<string, bool, string, bool, int?, bool?, bool?> TPAndChangeWorld;
+    /// FCハウスへ (Lifestream の設定に従って入口まで移動/入室)
+    [EzIPC] public Func<bool> TeleportToFC;
 }
 
 public class AutoRetainerIpc

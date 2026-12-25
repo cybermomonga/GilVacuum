@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.1.0</Version>
+    <Version>0.2.0.0</Version>
     <Author>cybermomonga</Author>
     <Name>SalvageCourier</Name>
-    <Punchline>潜水艦の沈没船アイテムを別アカウントのキャラへトレードで集約</Punchline>
-    <Description>送り手(複数キャラを順に巡回)と受け手(ワールド移動して受け取り)の2クライアントで協調し、沈没船の指輪/腕輪/耳飾り/首飾り(高級含む)をトレードで集約します。</Description>
+    <Punchline>潜水艦の沈没船アイテムとギルを別アカウントのキャラへトレードで集約</Punchline>
+    <Description>送り手(複数キャラを順に巡回)と受け手(ワールド移動して受け取り)の2クライアントで協調し、沈没船の指輪/腕輪/耳飾り/首飾り(高級含む)と、指定額を残したギルをトレードで集約します。</Description>
     <PackageProjectUrl>https://github.com/cybermomonga/SalvageCourier</PackageProjectUrl>
     <IconUrl>https://raw.githubusercontent.com/cybermomonga/DalamudPlugins/main/images/SalvageCourier.png</IconUrl>
     <RepoUrl>https://github.com/cybermomonga/SalvageCourier</RepoUrl>

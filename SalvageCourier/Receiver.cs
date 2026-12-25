@@ -74,6 +74,7 @@ public class Receiver
             Name = Player.Available ? Player.Name : "",
             HomeWorld = Player.Available ? Player.HomeWorldName : "",
             Message = msg,
+            Gil = Player.Available ? Game.Gil : 0,
         });
     }
 
@@ -182,6 +183,7 @@ public class Receiver
                 break;
 
             case St.Arrived:
+                if (!Game.TradeOpen && Throttle(2000)) WriteState(ReceiverPhase.Arrived, target.Seq); // 所持ギルを更新
                 if (s == null || s.Seq != target.Seq) { if (s != null && s.Seq > target.Seq) Go(St.Listen); return; }
                 if (s.Phase is SenderPhase.Done or SenderPhase.Aborted or SenderPhase.Finished)
                 {

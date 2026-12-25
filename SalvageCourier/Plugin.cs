@@ -84,6 +84,14 @@ public sealed class Plugin : IDalamudPlugin
         EzConfig.Save();
     }
 
+    public static void RememberGil(string nameWithWorld, long gil)
+    {
+        if (string.IsNullOrEmpty(nameWithWorld)) return;
+        if (C.LastGil.TryGetValue(nameWithWorld, out var old) && old == gil) return;
+        C.LastGil[nameWithWorld] = gil;
+        EzConfig.Save();
+    }
+
     DateTime countCheck = DateTime.MinValue;
 
     void OnUpdate(object _)
@@ -94,7 +102,7 @@ public sealed class Plugin : IDalamudPlugin
         {
             countCheck = DateTime.UtcNow;
             var me = Player.NameWithWorld;
-            if (C.SenderChars.Contains(me)) RememberCount(me, Items.CountAll());
+            if (C.SenderChars.Contains(me)) { RememberCount(me, Items.CountAll()); RememberGil(me, Game.Gil); }
         }
         Sender.Tick();
         Receiver.Tick();

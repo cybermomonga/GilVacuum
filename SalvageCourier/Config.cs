@@ -19,4 +19,13 @@ public class Config : IEzConfig
     public int TradeRequestIntervalMs = 4000;
     public int UiDelayMs = 400;
     public bool ReturnHomeWhenFinished = true;
+    /// 送り手: トレードが終わったら FC ハウスへ戻ってから次のキャラへ
+    public bool SenderReturnToFc = false;
+    /// 前回確認で送るものがなかったキャラはログインせずに飛ばす
+    public bool SkipEmptyChars = true;
+    /// ギルも送る (GilKeep を残して残りを全部)
+    public bool SendGil = false;
+    public int GilKeep = 1_000_000;
+    /// キャラごとの最後に確認した所持ギル
+    public Dictionary<string, long> LastGil = [];
 }
