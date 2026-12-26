@@ -376,6 +376,13 @@ public class MainWindow : Window
         ImGui.SameLine();
         if (ImGui.Button("確定Yes")) Game.ConfirmTradeYesno();
         ImGui.SameLine();
+        if (ImGui.Button("トレード記録を開く"))
+        {
+            var path = System.IO.Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, "trades.log");
+            if (System.IO.File.Exists(path))
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        ImGui.SameLine();
         if (ImGui.Button("リンク状態リセット"))
         {
             Link.WriteSender(new());

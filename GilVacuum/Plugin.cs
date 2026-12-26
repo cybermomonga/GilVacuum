@@ -34,6 +34,7 @@ public sealed class Plugin : IDalamudPlugin
         Vnav = new();
         Window = EzConfigGui.Init(new MainWindow());
         EzCmd.Add("/gilvac", OnCommand, "ウィンドウを開く / start sender | start receiver | stop");
+        TradeLog.Init();
         Svc.Framework.Update += OnUpdate;
     }
 
@@ -57,6 +58,7 @@ public sealed class Plugin : IDalamudPlugin
     public void Dispose()
     {
         Svc.Framework.Update -= OnUpdate;
+        TradeLog.Dispose();
         Sender.Stop("プラグイン終了");
         Receiver.Stop("プラグイン終了");
         ECommonsMain.Dispose();
