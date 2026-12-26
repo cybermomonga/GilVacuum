@@ -299,7 +299,8 @@ public unsafe class Sender
             case St.Offer:
                 if (!Game.TradeOpen) { Go(St.RequestTrade); return; }
                 if (gilStep < 2) { TickGil(); Timeout(60, "ギルをトレード枠に入れる"); return; }
-                if (Game.MyOfferedCount() >= 5 || offerSlotIdx >= pending.Count)
+                // 個数入力の途中 (枠には仮で入っている) で確定に進まないよう、1アイテム分の操作が終わってから判定する
+                if (offerStep == 0 && !Game.TryGetInputNumeric(out _) && (Game.MyOfferedCount() >= 5 || offerSlotIdx >= pending.Count))
                 {
                     Go(St.Lock);
                     return;
@@ -310,6 +311,12 @@ public unsafe class Sender
 
             case St.Lock:
                 if (!Game.TradeOpen) { Go(St.WaitClose); return; }
+                if (Game.TryGetInputNumeric(out _))
+                {
+                    // 個数入力が残っていたら先に OK を押す
+                    if (Throttle(cfg.UiDelayMs)) Game.InputNumericMax();
+                    return;
+                }
                 Game.ConfirmTradeYesno();
                 if (!Game.SelfLocked && Throttle(1500)) Game.ClickTradeButton();
                 Timeout(90, "トレード確定");
