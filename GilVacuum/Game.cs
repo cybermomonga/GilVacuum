@@ -10,6 +10,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
+using System;
 using System.Linq;
 using static ECommons.GenericHelpers;
 
@@ -17,10 +18,17 @@ namespace GilVacuum;
 
 public static unsafe class Game
 {
-    /// 集合場所：リムサ・ロミンサ エーテライト (Lifestream の WorldChangeAetheryte.Limsa も 8)
-    public const uint MeetAetheryte = 8;
-    /// リムサ・ロミンサ：下甲板層 (エーテライトのある方)
-    public const ushort MeetTerritory = 129;
+    /// 集合場所の候補。エーテライトID は Lifestream の WorldChangeAetheryte と同じ値
+    public record City(string Name, string Place, uint Aetheryte, ushort Territory);
+    public static readonly City[] Cities =
+    [
+        new("リムサ・ロミンサ", "リムサ・ロミンサ：下甲板層", 8, 129),
+        new("グリダニア", "グリダニア：新市街", 2, 132),
+        new("ウルダハ", "ウルダハ：ナル回廊", 9, 130),
+    ];
+    public static City MeetCity => Cities[Math.Clamp(Plugin.C.MeetCity, 0, Cities.Length - 1)];
+    public static uint MeetAetheryte => MeetCity.Aetheryte;
+    public static ushort MeetTerritory => MeetCity.Territory;
 
     public static bool InMeetPlace => Svc.ClientState.TerritoryType == MeetTerritory;
 
@@ -32,9 +40,11 @@ public static unsafe class Game
         && !Svc.Condition[ConditionFlag.Occupied33] && !Svc.Condition[ConditionFlag.OccupiedInCutSceneEvent]
         && !Player.IsAnimationLocked;
 
-    public static System.Numerics.Vector3 MeetPoint => new(Plugin.C.MeetX, Plugin.C.MeetY, Plugin.C.MeetZ);
+    public static bool HasMeetPoint => Plugin.C.MeetPoints.TryGetValue(Plugin.C.MeetCity, out var p) && p is { Length: 3 };
+    public static System.Numerics.Vector3 MeetPoint =>
+        Plugin.C.MeetPoints.TryGetValue(Plugin.C.MeetCity, out var p) && p is { Length: 3 } ? new(p[0], p[1], p[2]) : Player.Position;
     public static float DistanceToMeetPoint => System.Numerics.Vector3.Distance(Player.Position, MeetPoint);
-    public static bool AtMeetPoint => !Plugin.C.UseMeetPoint || !InMeetPlace || DistanceToMeetPoint <= 1.0f;
+    public static bool AtMeetPoint => !Plugin.C.UseMeetPoint || !HasMeetPoint || !InMeetPlace || DistanceToMeetPoint <= 1.0f;
 
     static System.DateTime lastMeetMove = System.DateTime.MinValue;
     /// 集合地点へ歩く (必要なら)。到着済みなら true
@@ -57,7 +67,7 @@ public static unsafe class Game
 
     public static void TeleportMeetPlace()
     {
-        PluginLog.Information("[Game] Teleport to Limsa Lominsa");
+        PluginLog.Information($"[Game] Teleport to {MeetCity.Name}");
         Telepo.Instance()->Teleport(MeetAetheryte, 0);
     }
 

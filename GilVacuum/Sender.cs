@@ -198,7 +198,7 @@ public unsafe class Sender
                     return;
                 }
                 noProgress = 0;
-                Status = $"{CurrentChar}: {n} 個" + (g > 0 ? $" + {g:N0} ギル" : "") + " → リムサへ";
+                Status = $"{CurrentChar}: {n} 個" + (g > 0 ? $" + {g:N0} ギル" : "") + $" → {Game.MeetCity.Name}へ";
                 Go(St.GoMeetPlace);
                 break;
             }
@@ -211,7 +211,7 @@ public unsafe class Sender
                     tpRequested = true;
                     stateSince = DateTime.UtcNow;
                 }
-                Timeout(90, "リムサへのテレポ");
+                Timeout(90, $"{Game.MeetCity.Name}へのテレポ");
                 break;
 
             case St.Announce:
@@ -224,7 +224,7 @@ public unsafe class Sender
                     HomeWorld = Player.HomeWorldName,
                     World = Player.CurrentWorldName,
                 });
-                Status = $"{CurrentChar}: {Player.CurrentWorldName} リムサで受け手待ち";
+                Status = $"{CurrentChar}: {Player.CurrentWorldName} {Game.MeetCity.Name}で受け手待ち";
                 Go(St.WaitPartner);
                 break;
 

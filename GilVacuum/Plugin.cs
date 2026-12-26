@@ -29,6 +29,11 @@ public sealed class Plugin : IDalamudPlugin
         ECommonsMain.Init(pi, this);
         if (migrated != null) ECommons.Logging.PluginLog.Information($"[GilVacuum] config migration: {migrated}");
         C = EzConfig.Init<Config>();
+        if (C.MeetPoints.Count == 0 && (C.MeetX != 0 || C.MeetY != 0 || C.MeetZ != 0))
+        {
+            C.MeetPoints[0] = [C.MeetX, C.MeetY, C.MeetZ]; // リムサ固定時代の集合地点を引き継ぐ
+            EzConfig.Save();
+        }
         Lifestream = new();
         AutoRetainer = new();
         Vnav = new();

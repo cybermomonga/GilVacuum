@@ -11,8 +11,12 @@ public class Config : IEzConfig
     public HashSet<string> DisabledChars = [];
     /// キャラごとの最後に確認した対象アイテム数
     public Dictionary<string, int> LastCounts = [];
-    /// テレポ後に歩いて合流する固定地点 (リムサ下甲板層)
+    /// 集合場所の都市 (0=リムサ・ロミンサ, 1=グリダニア, 2=ウルダハ)
+    public int MeetCity = 0;
+    /// テレポ後に歩いて合流する固定地点 (都市ごと)
     public bool UseMeetPoint = false;
+    public Dictionary<int, float[]> MeetPoints = [];
+    /// 旧形式 (リムサ固定時代) の集合地点。読み込み時に MeetPoints[0] へ移す
     public float MeetX, MeetY, MeetZ;
     public int PartnerWaitTimeoutSec = 1200;
     public float TradeDistance = 3.5f;

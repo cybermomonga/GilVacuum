@@ -245,7 +245,7 @@ public class MainWindow : Window
         {
             Ui.SectionLabel("動作");
             Bullet(FontAwesomeIcon.Globe, "送り手のワールドへ Lifestream で移動 (DC移動は Lifestream 側で許可が必要)");
-            Bullet(FontAwesomeIcon.MapMarkerAlt, C.UseMeetPoint ? "リムサの集合地点まで歩いて待機" : "リムサのエーテライト前で待機");
+            Bullet(FontAwesomeIcon.MapMarkerAlt, C.UseMeetPoint && Game.HasMeetPoint ? $"{Game.MeetCity.Name}の集合地点まで歩いて待機" : $"{Game.MeetCity.Name}のエーテライト前で待機");
             Bullet(FontAwesomeIcon.ShieldAlt, "送り手キャラからのトレードだけ自動で確定");
             if (C.SendGil) Bullet(FontAwesomeIcon.Coins, $"ギルも受け取る (各キャラ {C.GilKeep:N0} ギルを残す)");
             Bullet(FontAwesomeIcon.Home, C.ReturnHomeWhenFinished ? "全完了後にホームワールドへ帰還" : "全完了後はその場で待機");
@@ -268,18 +268,28 @@ public class MainWindow : Window
 
         Ui.Card("meet", () =>
         {
-            Ui.SectionLabel("集合地点");
+            Ui.SectionLabel("集合場所");
+            changed |= Field("都市", "", () =>
+            {
+                var idx = System.Math.Clamp(C.MeetCity, 0, Game.Cities.Length - 1);
+                var r = ImGui.Combo("##city", ref idx, Game.Cities.Select(x => x.Name).ToArray(), Game.Cities.Length);
+                if (r) C.MeetCity = idx;
+                return r;
+            });
+            Ui.TextMuted("送り手と受け手の両方に反映されます。実行中は変えないでください");
+            ImGui.Dummy(new Vector2(0, 2));
             changed |= Ui.Toggle("usemeet", ref C.UseMeetPoint);
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted("テレポ後に集合地点まで歩く (vnavmesh)");
-            Ui.TextMuted($"座標  {C.MeetX:F1}, {C.MeetY:F1}, {C.MeetZ:F1}");
+            if (Game.HasMeetPoint) { var mp = Game.MeetPoint; Ui.TextMuted($"{Game.MeetCity.Name}  座標 {mp.X:F1}, {mp.Y:F1}, {mp.Z:F1}"); }
+            else Ui.TextMuted($"{Game.MeetCity.Name}  未設定 (エーテライト前で待ち合わせ)");
             if (Player.Available && Game.InMeetPlace)
             {
                 if (ImGui.Button("現在地を集合地点にする"))
                 {
                     var p = Player.Position;
-                    (C.MeetX, C.MeetY, C.MeetZ) = (p.X, p.Y, p.Z);
+                    C.MeetPoints[C.MeetCity] = [p.X, p.Y, p.Z];
                     C.UseMeetPoint = true;
                     changed = true;
                 }
@@ -287,7 +297,7 @@ public class MainWindow : Window
                 ImGui.AlignTextToFramePadding();
                 Ui.TextMuted($"現在地から {Game.DistanceToMeetPoint:F1}m");
             }
-            else Ui.TextMuted("リムサ・ロミンサ：下甲板層にいる時に設定できます");
+            else Ui.TextMuted($"{Game.MeetCity.Place}にいる時に設定できます");
         });
 
         Ui.Card("gil", () =>

@@ -4,7 +4,7 @@ using System;
 
 namespace GilVacuum;
 
-/// アカウントB側：送り手のいるワールドのリムサへ移動し、送り手からのトレードだけを自動で受ける
+/// アカウントB側：送り手のいるワールドの集合都市へ移動し、送り手からのトレードだけを自動で受ける
 public class Receiver
 {
     enum St { Off, Listen, Travel, GoMeetPlace, WalkToPoint, Arrived, ReturnHome }
@@ -168,7 +168,7 @@ public class Receiver
                     tpRequested = true;
                     stateSince = DateTime.UtcNow;
                 }
-                if (InState.TotalSeconds > 90) Fail("リムサへのテレポ失敗");
+                if (InState.TotalSeconds > 90) Fail($"{Game.MeetCity.Name}へのテレポ失敗");
                 break;
 
             case St.WalkToPoint:
@@ -177,7 +177,7 @@ public class Receiver
                 {
                     Plugin.Vnav.Stop?.Invoke();
                     WriteState(ReceiverPhase.Arrived, target.Seq);
-                    Status = $"{target.World} リムサ到着、{target.Name} からのトレード待ち";
+                    Status = $"{target.World} {Game.MeetCity.Name}到着、{target.Name} からのトレード待ち";
                     Go(St.Arrived);
                 }
                 break;
